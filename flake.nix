@@ -1,8 +1,7 @@
 {
   outputs = { self, nixpkgs }: {
-    nixosModules.default = {
-      ./modules
-    };
+    nixosModules.default = ./modules/default.nix;
   };
 }
+
 
