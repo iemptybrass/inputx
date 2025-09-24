@@ -11,7 +11,7 @@ in {
   };
 
   config = {
-    fileSystems = removeAttrs cfg.fileSystems [ "swapDevices" ];
-    swapDevices = mapAttrsToList (_: v: v) (cfg.swapDevices or {});
+    fileSystems = cfg.fileSystems;
+    swapDevices = mapAttrsToList (_: v: v) (cfg.swapDevices);
   };
 }
