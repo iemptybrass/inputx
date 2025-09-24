@@ -8,11 +8,10 @@ in {
   options.volumes = mkOption {
     type = types.attrsOf types.anything;
     default = {};
-    description = "Unified filesystem + swap declarations.";
   };
 
   config = {
-    fileSystems = removeAttrs cfg [ "swapDevices" ];
+    fileSystems = removeAttrs cfg.fileSystems [ "swapDevices" ];
     swapDevices = mapAttrsToList (_: v: v) (cfg.swapDevices or {});
   };
 }
