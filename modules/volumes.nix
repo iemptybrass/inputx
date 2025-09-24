@@ -6,23 +6,13 @@ let
   cfg = config.volumes;
 in {
   options.volumes = mkOption {
-    type = types.submodule {
-      options = {
-        fileSystems = mkOption {
-          type = types.attrsOf (types.attrsOf types.anything);
-          default = {};
-        };
-        swapDevices = mkOption {
-          type = types.attrsOf (types.attrsOf types.anything);
-          default = {};
-        };
-      };
-    };
+    type = types.attrsOf types.anything;
     default = {};
+    description = "Unified filesystem + swap declarations.";
   };
 
   config = {
-    fileSystems = cfg.fileSystems;
-    swapDevices = mapAttrsToList (_: v: v) cfg.swapDevices;
+    fileSystems = removeAttrs cfg [ "swapDevices" ];
+    swapDevices = mapAttrsToList (_: v: v) (cfg.swapDevices or {});
   };
 }
