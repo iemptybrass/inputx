@@ -9,7 +9,7 @@ with lib;
   };
 
   config = {
-    boot.zfs = config.zfs;
-    services.zfs = config.zfs;
+    boot.zfs = lib.mkIf (config ? zfs) config.zfs;
+    services.zfs = lib.mkIf (config ? zfs) config.zfs;
   };
 }
