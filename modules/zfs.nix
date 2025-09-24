@@ -2,14 +2,16 @@
 
 with lib;
 
-{
+let
+  cfg = config.zfs;
+in {
   options.zfs = mkOption {
     type = types.attrsOf types.anything;
     default = {};
   };
 
   config = {
-    boot.zfs = lib.mkIf (config ? zfs) config.zfs;
-    services.zfs = lib.mkIf (config ? zfs) config.zfs;
+    boot.zfs = removeAttrs cfg [ "service" ];
+    services.zfs = cfg.service or {};
   };
 }
